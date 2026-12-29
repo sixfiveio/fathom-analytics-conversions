@@ -96,7 +96,7 @@ class Fathom_Analytics_Conversions_WPForms {
                 var wpFormsId = e.target.dataset.formid,
                     wpFormsTitle = e.target.dataset.formName,
 	                event_name = wpFormsTitle + " [" + wpFormsId + "]";
-                fathom.trackEvent(event_name);
+                window.fathom?.trackEvent?.(event_name);
             });
         }
     });';

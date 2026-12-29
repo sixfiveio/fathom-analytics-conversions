@@ -304,7 +304,7 @@ class Fathom_Analytics_Conversions_Classes_IDs {
 							$js .= 'if( id_' . $k . ' ) {' . "\n\t\t";
 							$js .= 'id_' . $k . '.addEventListener("click", () => {';
 							$js .= '
-            fathom.trackEvent(' . wp_json_encode( $event[1] ) . ', {_value: ' . intval( $event[2] ) . '});';
+            window.fathom?.trackEvent?.(' . wp_json_encode( $event[1] ) . ', {_value: ' . intval( $event[2] ) . '});';
 							$js .= '
 	    });' . "\n\t";
 							$js .= '}' . "\n\t";
@@ -313,7 +313,7 @@ class Fathom_Analytics_Conversions_Classes_IDs {
 							$js .= '
         item.addEventListener("click", event => {';
 							$js .= '
-            fathom.trackEvent(' . wp_json_encode( $event[1] ) . ', {_value: ' . intval( $event[2] ) . '});';
+            window.fathom?.trackEvent?.(' . wp_json_encode( $event[1] ) . ', {_value: ' . intval( $event[2] ) . '});';
 							$js .= '
 	    });';
 							$js .= '

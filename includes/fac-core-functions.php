@@ -338,7 +338,7 @@ function fac_track_conversion( $event_name, $value = 0 ) {
 		return;
 	}
 
-	$js = 'window.addEventListener("load", function() { fathom.trackEvent('
+	$js = 'window.addEventListener("load", function() { window.fathom?.trackEvent?.('
 		. wp_json_encode( $event_name );
 
 	if ( $value > 0 ) {

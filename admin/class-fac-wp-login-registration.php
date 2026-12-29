@@ -100,7 +100,7 @@ class Fathom_Analytics_Conversions_WP {
 		const login_form = document.getElementById("loginform");
 		if( login_form ) {
 			login_form.addEventListener("submit", () => {
-                fathom.trackEvent(' . wp_json_encode( $event_title ) . ');
+                window.fathom?.trackEvent?.(' . wp_json_encode( $event_title ) . ');
             });
         }
 	});';
@@ -130,7 +130,7 @@ class Fathom_Analytics_Conversions_WP {
 		const register_form = document.getElementById("registerform");
 		if(register_form) {
 			register_form.addEventListener("submit", () => {
-                fathom.trackEvent(' . wp_json_encode( $event_title ) . ');
+                window.fathom?.trackEvent?.(' . wp_json_encode( $event_title ) . ');
             });
         }
 	});';
@@ -160,7 +160,7 @@ class Fathom_Analytics_Conversions_WP {
 		const lost_password_form = document.getElementById("lostpasswordform");
 		if(lost_password_form) {
 			lost_password_form.addEventListener("submit", () => {
-                fathom.trackEvent(' . wp_json_encode( $event_title ) . ');
+                window.fathom?.trackEvent?.(' . wp_json_encode( $event_title ) . ');
             });
         }
 	});';

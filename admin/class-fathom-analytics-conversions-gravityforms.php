@@ -137,7 +137,7 @@ class Fathom_Analytics_Conversions_GravityForms {
     var f = document.getElementById("gform_name_"+formId);
     if( f ) {
         var form_name = f.dataset.formName;
-        fathom.trackEvent(form_name + " ["+formId+"]");
+        window.fathom?.trackEvent?.(form_name + " ["+formId+"]");
     }
 });';
 				$js .= "\nfunction facGfGetUrlParameter(name) {
@@ -151,7 +151,7 @@ class Fathom_Analytics_Conversions_GravityForms {
 window.addEventListener('load', (event) => {
 	const facGfValue = facGfGetUrlParameter('fac_gf');
 	if (facGfValue) {
-		fathom.trackEvent(facGfValue);
+		window.fathom?.trackEvent?.(facGfValue);
 	}
 });";
 

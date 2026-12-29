@@ -191,7 +191,7 @@ class Fathom_Analytics_Conversions_URL {
 			$event_name = ! empty( $event_name ) ? $event_name : get_the_title( $post ) . ' - ' . $post_id;
 			if ( $track_page && $event_name ) {
 				$js = 'window.addEventListener(\'load\', (event) => {
-                        fathom.trackEvent(' . wp_json_encode( $event_name ) . ');
+                        window.fathom?.trackEvent?.(' . wp_json_encode( $event_name ) . ');
                     });';
 
 				wp_print_inline_script_tag( $js, [

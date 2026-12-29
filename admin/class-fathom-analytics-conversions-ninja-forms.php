@@ -74,7 +74,7 @@ class Fathom_Analytics_Conversions_Ninja_Forms {
         if (response.response && response.response.data && response.response.data.settings && response.response.data.settings.title) {
 	        let form_id = response.id,
 	            form_title = response.response.data.settings.title;
-            fathom.trackEvent(form_title+" ["+form_id+"]");
+            window.fathom?.trackEvent?.(form_title+" ["+form_id+"]");
         }
     });
 });';

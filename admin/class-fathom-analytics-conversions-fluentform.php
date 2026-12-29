@@ -85,12 +85,19 @@ class Fathom_Analytics_Conversions_Fluent_Form {
 			if ( ! fac_fathom_is_excluded_from_tracking() ) { // Track visits by administrators!
 
 				$js = 'jQuery(document).on("fluentform_submission_success", function (e, form) {
+    // Fluent Forms also fires a native event with the same name, without this argument.
+    if( ! form || ! form.config ) {
+        return;
+    }
     const this_form = form.form,
         form_id = form.config.id,
         form_id_selector = form.config.form_id_selector;
-    var f = document.getElementById(form_id_selector),
-        form_name = f.dataset.form_name;
-    fathom.trackEvent(form_name + " ["+form_id+"]");
+    var f = document.getElementById(form_id_selector);
+    if( ! f ) {
+        return;
+    }
+    var form_name = f.dataset.form_name;
+    window.fathom?.trackEvent?.(form_name + " ["+form_id+"]");
 });';
 
 				wp_print_inline_script_tag( $js, [

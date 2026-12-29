@@ -103,7 +103,7 @@ class Fathom_Analytics_Conversions_Woocommerce {
 					if ( isset ( $order ) ) {
 						$order_total = (float) $order->get_total() * 100;
 						$js .= 'window.addEventListener("load", (event) => {
-        fathom.trackEvent(' . wp_json_encode( $event_title ) . ', {_value: ' . intval( $order_total ) . '});
+        window.fathom?.trackEvent?.(' . wp_json_encode( $event_title ) . ', {_value: ' . intval( $order_total ) . '});
 	});';
 					}
 				}
@@ -113,14 +113,14 @@ class Fathom_Analytics_Conversions_Woocommerce {
   addToCartButtons.forEach(button => {
     button.addEventListener("click", (clickEvent) => {
       const eventName = `Add to cart`;
-      fathom.trackEvent(eventName);
+      window.fathom?.trackEvent?.(eventName);
     });
   });
   const addToCartBtn = document.querySelectorAll("button[name=add-to-cart]");
   addToCartBtn.forEach(button => {
     button.addEventListener("click", (clickEvent) => {
       const eventName = `Add to cart`;
-      fathom.trackEvent(eventName);
+      window.fathom?.trackEvent?.(eventName);
     });
   });
 });';

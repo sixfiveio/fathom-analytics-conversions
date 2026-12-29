@@ -93,7 +93,7 @@ class Fathom_Analytics_Conversions_WPCF7 {
 				$js  = 'window.addEventListener("load", (event) => {' . "\n\t";
 				$js .= 'document.addEventListener( "wpcf7mailsent", function( e ) {' . "\n\t\t";
 				$js .= 'let form_name = e.target.dataset.name;' . "\n\t\t";
-				$js .= 'fathom.trackEvent(form_name +" ["+e.detail.contactFormId+"]");' . "\n\t";
+				$js .= 'window.fathom?.trackEvent?.(form_name +" ["+e.detail.contactFormId+"]");' . "\n\t";
 				$js .= '}, false );' . "\n\t";
 				$js .= '});';
 
