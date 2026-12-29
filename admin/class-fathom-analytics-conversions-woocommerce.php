@@ -1,5 +1,4 @@
 <?php
-
 /**
  * The woocommerce-specific functionality of the plugin.
  *
@@ -55,8 +54,6 @@ class Fathom_Analytics_Conversions_Woocommerce {
 
 		// Check to add event id to new form.
 		add_action( 'wp_footer', array( $this, 'fac_woo_footer_script' ) );
-		//add_action( 'wp_enqueue_scripts', [ $this, 'fac_woo_script' ] );
-
 	}
 
 	/**
@@ -80,7 +77,7 @@ class Fathom_Analytics_Conversions_Woocommerce {
 						$order_id = $order_id_filtered;
 					}
 
-					$order_key = apply_filters( 'woocommerce_thankyou_order_key', empty( $_GET['key'] ) ? '' : wc_clean( $_GET['key'] ) );
+					$order_key = apply_filters( 'woocommerce_thankyou_order_key', empty( $_GET['key'] ) ? '' : sanitize_text_field( wp_unslash( $_GET['key'] ) ) );
 
 					if ( $order_id > 0 ) {
 						$order = wc_get_order( $order_id );
@@ -100,7 +97,7 @@ class Fathom_Analytics_Conversions_Woocommerce {
 						}
 					}
 
-					if ( isset ( $order ) ) {
+					if ( isset( $order ) ) {
 						$order_total = (float) $order->get_total() * 100;
 						$js .= 'window.addEventListener("load", (event) => {
         window.fathom?.trackEvent?.(' . wp_json_encode( $event_title ) . ', {_value: ' . intval( $order_total ) . '});
@@ -125,13 +122,15 @@ class Fathom_Analytics_Conversions_Woocommerce {
   });
 });';
 
-				wp_print_inline_script_tag( $js, [
-					'id'                      => 'fac-woocommerce',
-					'data-cfasync'            => 'false',
-					'data-pagespeed-no-defer' => true,
-				] );
+				wp_print_inline_script_tag(
+					$js,
+					array(
+						'id'                      => 'fac-woocommerce',
+						'data-cfasync'            => 'false',
+						'data-pagespeed-no-defer' => true,
+					)
+				);
 			}
 		}
 	}
-
 }

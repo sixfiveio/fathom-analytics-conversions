@@ -53,26 +53,34 @@ class Fathom_Analytics_Conversions_GravityForms {
 		$this->version     = $version;
 
 		// Initialize whether Ajax is on or off.
-		add_filter( 'gform_form_args', [ $this, 'fac_gform_ajax_only' ], 15 );
+		add_filter( 'gform_form_args', array( $this, 'fac_gform_ajax_only' ), 15 );
 
 		// Add custom form attribute - form title.
-		add_filter( 'gform_form_tag', [ $this, 'fac_gform_form_tag' ], 10, 2 );
+		add_filter( 'gform_form_tag', array( $this, 'fac_gform_form_tag' ), 10, 2 );
 
-		add_filter( 'gform_confirmation', [
-			$this,
-			'fac_gform_confirmation',
-		], 100, 2 );
+		add_filter(
+			'gform_confirmation',
+			array(
+				$this,
+				'fac_gform_confirmation',
+			),
+			100,
+			2
+		);
 
 		// Add custom form element - form title.
-		add_filter( 'gform_form_after_open', [
-			$this,
-			'fac_gform_form_after_open',
-		], 10, 2 );
+		add_filter(
+			'gform_form_after_open',
+			array(
+				$this,
+				'fac_gform_form_after_open',
+			),
+			10,
+			2
+		);
 
 		// Add js to track the form submission.
-		//add_action( 'wp_enqueue_scripts', [ $this, 'enqueue_scripts' ] );
-		add_action( 'wp_footer', [ $this, 'enqueue_scripts' ] );
-
+		add_action( 'wp_footer', array( $this, 'enqueue_scripts' ) );
 	}
 
 	/**
@@ -81,7 +89,6 @@ class Fathom_Analytics_Conversions_GravityForms {
 	 * @param array $form_args The form arguments.
 	 *
 	 * @since 1.0.0
-	 *
 	 */
 	public function fac_gform_ajax_only( $form_args ) {
 
@@ -90,16 +97,23 @@ class Fathom_Analytics_Conversions_GravityForms {
 		}
 
 		if ( FAC_Options::get( FAC4WP_OPTION_INTEGRATE_GRAVIRYFORMS ) && is_fac_fathom_analytic_active() ) {
-			$form_args['ajax'] = TRUE;
+			$form_args['ajax'] = true;
 		}
 
 		return $form_args;
 	}
 
-	// Add custom form element - form title.
+	/**
+	 * Add the form title to the confirmation.
+	 *
+	 * @param string|array $confirmation The confirmation message or redirect.
+	 * @param array        $form The form.
+	 *
+	 * @return string|array
+	 */
 	public function fac_gform_confirmation( $confirmation, $form ) {
 		if ( is_array( $confirmation ) && ! empty( $confirmation['redirect'] ) ) {
-			$confirmation['redirect'] = add_query_arg( [ 'fac_gf' => sanitize_text_field( $form['title'] ) . ' [' . intval( $form['id'] ) . ']' ], $confirmation['redirect'] );
+			$confirmation['redirect'] = add_query_arg( array( 'fac_gf' => sanitize_text_field( $form['title'] ) . ' [' . intval( $form['id'] ) . ']' ), $confirmation['redirect'] );
 		} elseif ( is_string( $confirmation ) ) {
 			$confirmation .= '<div id="gform_name_' . intval( $form['id'] ) . '" data-form-name="' . esc_html( $form['title'] ) . '"></div>';
 		}
@@ -107,7 +121,14 @@ class Fathom_Analytics_Conversions_GravityForms {
 		return $confirmation;
 	}
 
-	// Add custom form element - form title.
+	/**
+	 * Add custom form element - form title.
+	 *
+	 * @param string $html The HTML after the opening form tag.
+	 * @param array  $form The form.
+	 *
+	 * @return string
+	 */
 	public function fac_gform_form_after_open( $html, $form ) {
 		$html .= '<div id="gform_name_' . intval( $form['id'] ) . '" data-form-name="' . esc_html( $form['title'] ) . '"></div>';
 
@@ -116,6 +137,11 @@ class Fathom_Analytics_Conversions_GravityForms {
 
 	/**
 	 * Add custom form attribute - form title.
+	 *
+	 * @param string $form_tag The opening form tag.
+	 * @param array  $form The form.
+	 *
+	 * @return string
 	 */
 	public function fac_gform_form_tag( $form_tag, $form ) {
 		$form_tag = str_replace( '>', ' data-form-name="' . esc_attr( $form['title'] ) . '">', $form_tag );
@@ -155,14 +181,15 @@ window.addEventListener('load', (event) => {
 	}
 });";
 
-				wp_print_inline_script_tag( $js, [
-					'id'                      => 'fac-gravity-forms',
-					'data-cfasync'            => 'false',
-					'data-pagespeed-no-defer' => true,
-				] );
+				wp_print_inline_script_tag(
+					$js,
+					array(
+						'id'                      => 'fac-gravity-forms',
+						'data-cfasync'            => 'false',
+						'data-pagespeed-no-defer' => true,
+					)
+				);
 			}
 		}
-
 	}
-
 }

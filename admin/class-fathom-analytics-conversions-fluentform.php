@@ -1,5 +1,4 @@
 <?php
-
 /**
  * The fluentform-specific functionality of the plugin.
  *
@@ -9,6 +8,8 @@
  * @package    Fathom_Analytics_Conversions
  * @subpackage Fathom_Analytics_Conversions/fluentform
  */
+
+// phpcs:disable WordPress.Files.FileName -- Renaming the file could break code that loads it directly.
 
 /**
  * The fluentform-specific functionality of the plugin.
@@ -54,18 +55,17 @@ class Fathom_Analytics_Conversions_Fluent_Form {
 		$this->version     = $version;
 
 		// Add form attribute.
-		add_filter( 'fluent_form_html_attributes', [ $this, 'fac_fluent_form_html_attributes', ], 10, 2 );
+		add_filter( 'fluent_form_html_attributes', array( $this, 'fac_fluent_form_html_attributes' ), 10, 2 );
 
 		// Add js to track the form submission.
-		//add_action( 'wp_enqueue_scripts', [ $this, 'enqueue_scripts' ] );
-		add_action( 'wp_footer', [ $this, 'enqueue_scripts' ] );
-
+		add_action( 'wp_footer', array( $this, 'enqueue_scripts' ) );
 	}
 
 	/**
 	 * Add custom form attribute - form title.
 	 *
-	 * @param array $atts Array of attributes.
+	 * @param array  $atts Array of attributes.
+	 * @param object $form The form.
 	 *
 	 * @since    1.2
 	 */
@@ -100,13 +100,15 @@ class Fathom_Analytics_Conversions_Fluent_Form {
     window.fathom?.trackEvent?.(form_name + " ["+form_id+"]");
 });';
 
-				wp_print_inline_script_tag( $js, [
-					'id'                      => 'fac-fluent-form',
-					'data-cfasync'            => 'false',
-					'data-pagespeed-no-defer' => true,
-				] );
+				wp_print_inline_script_tag(
+					$js,
+					array(
+						'id'                      => 'fac-fluent-form',
+						'data-cfasync'            => 'false',
+						'data-pagespeed-no-defer' => true,
+					)
+				);
 			}
 		}
 	}
-
 }

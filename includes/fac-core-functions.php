@@ -12,28 +12,33 @@ defined( 'ABSPATH' ) || exit;
 
 global $fac4wp_default_options;
 
-$fac4wp_default_options = [
+$fac4wp_default_options = array(
 	FAC4WP_OPTION_API_KEY_CODE           => '',
 	FAC_OPTION_INSTALLED_TC              => '',
-	FAC4WP_OPTION_INTEGRATE_WPCF7        => FALSE,
-	FAC4WP_OPTION_INTEGRATE_WPFORMS      => FALSE,
-	FAC4WP_OPTION_INTEGRATE_GRAVIRYFORMS => FALSE,
-	FAC4WP_OPTION_INTEGRATE_FLUENTFORMS  => FALSE,
-	FAC4WP_OPTION_INTEGRATE_NINJAFORMS   => FALSE,
-	FAC4WP_OPTION_INTEGRATE_WOOCOMMERCE  => FALSE,
-	'integrate-wp-login'                 => FALSE,
-	'integrate-wp-registration'          => FALSE,
-	'integrate-wp-lost-password'         => FALSE,
-	'fac_delete_data_on_uninstall'       => FALSE,
-];
+	FAC4WP_OPTION_INTEGRATE_WPCF7        => false,
+	FAC4WP_OPTION_INTEGRATE_WPFORMS      => false,
+	FAC4WP_OPTION_INTEGRATE_GRAVIRYFORMS => false,
+	FAC4WP_OPTION_INTEGRATE_FLUENTFORMS  => false,
+	FAC4WP_OPTION_INTEGRATE_NINJAFORMS   => false,
+	FAC4WP_OPTION_INTEGRATE_WOOCOMMERCE  => false,
+	'integrate-wp-login'                 => false,
+	'integrate-wp-registration'          => false,
+	'integrate-wp-lost-password'         => false,
+	'fac_delete_data_on_uninstall'       => false,
+);
 $fac4wp_default_options = apply_filters( 'fac4wp_global_default_options', $fac4wp_default_options );
 
 if ( ! function_exists( 'fac_fathom_get_excluded_roles' ) ) {
+	/**
+	 * Get the user roles excluded from tracking.
+	 *
+	 * @return array
+	 */
 	function fac_fathom_get_excluded_roles() {
-		$excluded_roles = get_option( 'fathom_exclude_roles', [] );
+		$excluded_roles = get_option( 'fathom_exclude_roles', array() );
 
 		if ( ! is_array( $excluded_roles ) ) {
-			$excluded_roles = [];
+			$excluded_roles = array();
 		}
 
 		return $excluded_roles;
@@ -41,9 +46,14 @@ if ( ! function_exists( 'fac_fathom_get_excluded_roles' ) ) {
 }
 
 if ( ! function_exists( 'fac_fathom_is_excluded_from_tracking' ) ) {
+	/**
+	 * Check whether the current user is excluded from tracking.
+	 *
+	 * @return bool
+	 */
 	function fac_fathom_is_excluded_from_tracking() {
 		if ( ! is_user_logged_in() ) {
-			return FALSE;
+			return false;
 		}
 
 		$user = wp_get_current_user();
@@ -52,6 +62,13 @@ if ( ! function_exists( 'fac_fathom_is_excluded_from_tracking' ) ) {
 	}
 }
 
+/**
+ * Get the plugin options merged with their defaults.
+ *
+ * @param bool $force Whether to bypass the cached options.
+ *
+ * @return array
+ */
 function fac4wp_reload_options( $force = false ) {
 	global $fac4wp_default_options;
 	static $cached_options = null;
@@ -62,16 +79,16 @@ function fac4wp_reload_options( $force = false ) {
 
 	$stored_options = (array) get_option( FAC4WP_OPTIONS );
 	if ( ! is_array( $fac4wp_default_options ) ) {
-		$fac4wp_default_options = [];
+		$fac4wp_default_options = array();
 	}
 
 	$return_options = array_merge( $fac4wp_default_options, $stored_options );
 
 	// fathom analytics options.
-	$fac_fathom_options = [
+	$fac_fathom_options = array(
 		FAC_OPTION_SITE_ID               => fac_fathom_get_site_id(),
 		'fac_fathom_analytics_is_active' => fac_fathom_analytics_is_active(),
-	];
+	);
 	$return_options     = array_merge( $return_options, $fac_fathom_options );
 
 	$cached_options = apply_filters( 'fac4wp_global_reload_options', $return_options );
@@ -83,7 +100,11 @@ function fac4wp_reload_options( $force = false ) {
 global $fac4wp_options;
 $fac4wp_options = fac4wp_reload_options();
 
-// get Site ID from Fathom Analytics.
+/**
+ * Get the site ID from Fathom Analytics.
+ *
+ * @return string
+ */
 function fac_fathom_get_site_id() {
 	$fac_options = (array) get_option( FAC4WP_OPTIONS );
 	if ( ! empty( $fac_options[ FAC_OPTION_INSTALLED_TC ] ) ) {
@@ -93,16 +114,24 @@ function fac_fathom_get_site_id() {
 	}
 }
 
-// is Fathom Analytics active.
+/**
+ * Check whether the Fathom Analytics plugin is active.
+ *
+ * @return bool
+ */
 function fac_fathom_analytics_is_active() {
 	if ( ! function_exists( 'is_plugin_active' ) ) {
-		include_once( ABSPATH . 'wp-admin/includes/plugin.php' );
+		include_once ABSPATH . 'wp-admin/includes/plugin.php';
 	}
 
 	return is_plugin_active( 'fathom-analytics/fathom-analytics.php' );
 }
 
-// check API key.
+/**
+ * Check the API key.
+ *
+ * @return array|string
+ */
 function fac_api_key() {
 	$_site_id = FAC_Options::get( FAC_OPTION_SITE_ID );
 	if ( empty( $_site_id ) ) {
@@ -116,6 +145,14 @@ function fac_api_key() {
 
 // array_map recursive.
 if ( ! function_exists( 'fac_array_map_recursive' ) ) {
+	/**
+	 * Apply a callback to every value of a nested array.
+	 *
+	 * @param callable $callback The callback to apply.
+	 * @param array    $array The array to walk.
+	 *
+	 * @return array
+	 */
 	function fac_array_map_recursive( $callback, $array ) {
 		$func = function ( $item ) use ( &$func, &$callback ) {
 			return is_array( $item ) ? array_map( $func, $item ) : call_user_func( $callback, $item );
@@ -125,7 +162,11 @@ if ( ! function_exists( 'fac_array_map_recursive' ) ) {
 	}
 }
 
-// get Fathom events.
+/**
+ * Get the Fathom events.
+ *
+ * @return array|string
+ */
 function fac_get_fathom_events() {
 	$_site_id = FAC_Options::get( FAC_OPTION_SITE_ID );
 	if ( empty( $_site_id ) ) {
@@ -137,12 +178,18 @@ function fac_get_fathom_events() {
 	return $result;
 }
 
-// get new Fathom event.
+/**
+ * Get a Fathom event.
+ *
+ * @param string $id The event ID.
+ *
+ * @return array
+ */
 function fac_get_fathom_event( $id ) {
 	$_site_id = FAC_Options::get( FAC_OPTION_SITE_ID );
-	$return   = [];
+	$return   = array();
 	if ( empty( $_site_id ) ) {
-		return [];
+		return array();
 	}
 	$url    = 'https://api.usefathom.com/v1/sites/' . $_site_id . '/events/' . $id;
 	$return = fac_fathom_api( $url );
@@ -150,15 +197,21 @@ function fac_get_fathom_event( $id ) {
 	return $return;
 }
 
-// create new Fathom event.
+/**
+ * Create a new Fathom event.
+ *
+ * @param string $name The event name.
+ *
+ * @return array
+ */
 function fac_create_fathom_event( $name ) {
 	$_site_id = FAC_Options::get( FAC_OPTION_SITE_ID );
-	$return   = [];
+	$return   = array();
 	if ( empty( $_site_id ) ) {
-		return [];
+		return array();
 	}
 	$url  = 'https://api.usefathom.com/v1/sites/' . $_site_id . '/events';
-	$body   = [ 'name' => $name ];
+	$body   = array( 'name' => $name );
 	$return = fac_save_fathom_api( $url, $body );
 
 	return $return;
@@ -187,34 +240,47 @@ function fac_add_new_fathom_event( $name ) {
 }
 
 
-// update Fathom event name.
+/**
+ * Update a Fathom event name.
+ *
+ * @param string $event_id The event ID.
+ * @param string $name The new event name.
+ *
+ * @return array
+ */
 function fac_update_fathom_event( $event_id, $name ) {
 	$_site_id = FAC_Options::get( FAC_OPTION_SITE_ID );
-	$return   = [];
+	$return   = array();
 	if ( empty( $_site_id ) || empty( $event_id ) || empty( $name ) ) {
-		return [];
+		return array();
 	}
 	$url  = 'https://api.usefathom.com/v1/sites/' . $_site_id . '/events/' . $event_id;
-	$body   = [ 'name' => $name ];
+	$body   = array( 'name' => $name );
 	$return = fac_save_fathom_api( $url, $body );
 
 	return $return;
 }
 
-// get Fathom API.
+/**
+ * Send a GET request to the Fathom API.
+ *
+ * @param string $url The API URL.
+ *
+ * @return array
+ */
 function fac_fathom_api( $url = '' ) {
-	$return   = [];
+	$return   = array();
 	$_api_key = FAC_Options::get( FAC4WP_OPTION_API_KEY_CODE );
 	$_site_id = FAC_Options::get( FAC_OPTION_SITE_ID );
 	if ( empty( $url ) || empty( $_site_id ) || empty( $_api_key ) ) {
 		return $return;
 	}
-	$wp_request_headers = [
+	$wp_request_headers = array(
 		'Authorization' => 'Bearer ' . $_api_key,
-	];
-	$request_args       = [
+	);
+	$request_args       = array(
 		'headers' => $wp_request_headers,
-	];
+	);
 	$response           = wp_remote_get( $url, $request_args );
 	if ( ! is_wp_error( $response ) ) {
 		$response_code     = wp_remote_retrieve_response_code( $response );
@@ -224,18 +290,16 @@ function fac_fathom_api( $url = '' ) {
 		$return['message'] = $response_message;
 		$return['body']    = $result;
 		$error_msg         = '';
-		if ( $response_code !== 200 ) {
+		if ( 200 !== $response_code ) {
 			if ( ! empty( $result ) ) {
-				$result = json_decode( $result, TRUE );
+				$result = json_decode( $result, true );
 				if ( isset( $result['error'] ) && ! empty( $result['error'] ) ) {
 					$error_msg = $result['error'];
 				}
 			}
-		} else {
-			if ( strpos( $result, '<!DOCTYPE ' ) !== FALSE ) {
+		} elseif ( strpos( $result, '<!DOCTYPE ' ) !== false ) {
 				$error_msg      = __( 'ERROR: The API Key you have entered does not have access to this site.', 'fathom-analytics-conversions' );
 				$return['body'] = 'html';
-			}
 		}
 		$return['error'] = $error_msg;
 	}
@@ -243,21 +307,28 @@ function fac_fathom_api( $url = '' ) {
 	return $return;
 }
 
-// get Fathom API.
+/**
+ * Send a POST request to the Fathom API.
+ *
+ * @param string       $url The API URL.
+ * @param array|string $body The request body.
+ *
+ * @return array
+ */
 function fac_save_fathom_api( $url = '', $body = '' ) {
-	$return   = [];
+	$return   = array();
 	$_api_key = FAC_Options::get( FAC4WP_OPTION_API_KEY_CODE );
 	$_site_id = FAC_Options::get( FAC_OPTION_SITE_ID );
 	if ( empty( $url ) || empty( $_site_id ) || empty( $_api_key ) ) {
 		return $return;
 	}
-	$wp_request_headers = [
+	$wp_request_headers = array(
 		'Authorization' => 'Bearer ' . $_api_key,
-	];
-	$request_args       = [
+	);
+	$request_args       = array(
 		'headers' => $wp_request_headers,
 		'body'    => $body,
-	];
+	);
 	$response           = wp_remote_post( $url, $request_args );
 	if ( ! is_wp_error( $response ) ) {
 		$response_code     = wp_remote_retrieve_response_code( $response );
@@ -267,18 +338,16 @@ function fac_save_fathom_api( $url = '', $body = '' ) {
 		$return['message'] = $response_message;
 		$return['body']    = $result;
 		$error_msg         = '';
-		if ( $response_code !== 200 ) {
+		if ( 200 !== $response_code ) {
 			if ( ! empty( $result ) ) {
-				$result = json_decode( $result, TRUE );
+				$result = json_decode( $result, true );
 				if ( isset( $result['error'] ) && ! empty( $result['error'] ) ) {
 					$error_msg = $result['error'];
 				}
 			}
-		} else {
-			if ( strpos( $result, '<!DOCTYPE ' ) !== FALSE ) {
+		} elseif ( strpos( $result, '<!DOCTYPE ' ) !== false ) {
 				$error_msg      = __( 'ERROR: The API Key you have entered does not have access to this site.', 'fathom-analytics-conversions' );
 				$return['body'] = 'html';
-			}
 		}
 		$return['error'] = $error_msg;
 	}
@@ -286,7 +355,13 @@ function fac_save_fathom_api( $url = '', $body = '' ) {
 	return $return;
 }
 
-// check if a string is JSON format.
+/**
+ * Check whether a string is valid JSON.
+ *
+ * @param string $string The string to check.
+ *
+ * @return bool
+ */
 function fac_is_json( $string ) {
 	json_decode( $string );
 
@@ -297,12 +372,17 @@ function fac_is_json( $string ) {
  * Check if Fathom Analytics is active.
  */
 if ( ! function_exists( 'is_fac_fathom_analytic_active' ) ) {
+	/**
+	 * Check whether Fathom Analytics is active or its tracking code is installed elsewhere.
+	 *
+	 * @return bool
+	 */
 	function is_fac_fathom_analytic_active() {
 		if ( FAC_Options::get( 'fac_fathom_analytics_is_active' ) || ! empty( FAC_Options::get( FAC_OPTION_INSTALLED_TC ) ) ) {
-			return TRUE;
+			return true;
 		}
 
-		return FALSE;
+		return false;
 	}
 }
 
@@ -347,11 +427,14 @@ function fac_track_conversion( $event_name, $value = 0 ) {
 
 	$js .= '); });';
 
-	wp_print_inline_script_tag( $js, [
-		'id'                      => 'fac-custom-' . sanitize_title( $event_name ),
-		'data-cfasync'            => 'false',
-		'data-pagespeed-no-defer' => true,
-	] );
+	wp_print_inline_script_tag(
+		$js,
+		array(
+			'id'                      => 'fac-custom-' . sanitize_title( $event_name ),
+			'data-cfasync'            => 'false',
+			'data-pagespeed-no-defer' => true,
+		)
+	);
 }
 
 /**

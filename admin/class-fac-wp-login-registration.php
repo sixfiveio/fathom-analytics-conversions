@@ -1,5 +1,4 @@
 <?php
-
 /**
  * The standard WP login/registration-specific functionality of the plugin.
  *
@@ -9,6 +8,8 @@
  * @package    Fathom_Analytics_Conversions
  * @subpackage Fathom_Analytics_Conversions/wp-login-registration
  */
+
+// phpcs:disable WordPress.Files.FileName -- Renaming the file could break code that loads it directly.
 
 /**
  * The woocommerce-specific functionality of the plugin.
@@ -54,17 +55,16 @@ class Fathom_Analytics_Conversions_WP {
 		$this->version     = $version;
 
 		// Maybe add fathom analytics script.
-		add_action( 'login_footer', [ $this, 'fac_maybe_add_fathom_script' ] );
+		add_action( 'login_footer', array( $this, 'fac_maybe_add_fathom_script' ) );
 
 		// Login form.
-		add_action( 'login_footer', [ $this, 'fac_login_footer' ] );
+		add_action( 'login_footer', array( $this, 'fac_login_footer' ) );
 
 		// Registration form.
-		add_action( 'login_footer', [ $this, 'fac_registration_footer' ] );
+		add_action( 'login_footer', array( $this, 'fac_registration_footer' ) );
 
 		// Lost password form.
-		add_action( 'login_footer', [ $this, 'fac_lost_password_footer' ] );
-
+		add_action( 'login_footer', array( $this, 'fac_lost_password_footer' ) );
 	}
 
 	/**
@@ -105,11 +105,14 @@ class Fathom_Analytics_Conversions_WP {
         }
 	});';
 
-			wp_print_inline_script_tag( $js, [
-				'id'                      => 'fac-login-form',
-				'data-cfasync'            => 'false',
-				'data-pagespeed-no-defer' => true,
-			] );
+			wp_print_inline_script_tag(
+				$js,
+				array(
+					'id'                      => 'fac-login-form',
+					'data-cfasync'            => 'false',
+					'data-pagespeed-no-defer' => true,
+				)
+			);
 		}
 	}
 
@@ -135,11 +138,14 @@ class Fathom_Analytics_Conversions_WP {
         }
 	});';
 
-			wp_print_inline_script_tag( $js, [
-				'id'                      => 'fac-registration-form',
-				'data-cfasync'            => 'false',
-				'data-pagespeed-no-defer' => true,
-			] );
+			wp_print_inline_script_tag(
+				$js,
+				array(
+					'id'                      => 'fac-registration-form',
+					'data-cfasync'            => 'false',
+					'data-pagespeed-no-defer' => true,
+				)
+			);
 		}
 	}
 
@@ -165,12 +171,14 @@ class Fathom_Analytics_Conversions_WP {
         }
 	});';
 
-			wp_print_inline_script_tag( $js, [
-				'id'                      => 'fac-lost-password-form',
-				'data-cfasync'            => 'false',
-				'data-pagespeed-no-defer' => true,
-			] );
+			wp_print_inline_script_tag(
+				$js,
+				array(
+					'id'                      => 'fac-lost-password-form',
+					'data-cfasync'            => 'false',
+					'data-pagespeed-no-defer' => true,
+				)
+			);
 		}
 	}
-
 }

@@ -1,5 +1,4 @@
 <?php
-
 /**
  * The plugin bootstrap file
  *
@@ -60,9 +59,8 @@ function appsero_init_tracker_fathom_analytics_conversions() {
 
 	$client = new Appsero\Client( 'df35d7c2-8939-4676-ba5d-395f499225c4', 'Fathom Analytics Conversions', __FILE__ );
 
-	// Active insights
+	// Active insights.
 	$client->insights()->init();
-
 }
 
 appsero_init_tracker_fathom_analytics_conversions();
@@ -107,7 +105,6 @@ function run_fathom_analytics_conversions() {
 
 	$plugin = new Fathom_Analytics_Conversions();
 	$plugin->run();
-
 }
 
 run_fathom_analytics_conversions();

@@ -1,5 +1,4 @@
 <?php
-
 /**
  * Define the internationalization functionality
  *
@@ -24,7 +23,7 @@
  * @subpackage Fathom_Analytics_Conversions/includes
  * @author     Duncan Isaksen-Loxton <duncan@sixfive.io>
  */
-class Fathom_Analytics_Conversions_i18n {
+class Fathom_Analytics_Conversions_I18n {
 
 
 	/**
@@ -39,9 +38,5 @@ class Fathom_Analytics_Conversions_i18n {
 			false,
 			dirname( dirname( plugin_basename( __FILE__ ) ) ) . '/languages/'
 		);
-
 	}
-
-
-
 }
