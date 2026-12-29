@@ -84,6 +84,7 @@ class Fathom_Analytics_Conversions {
 		define( 'FAC4WP_OPTION_INTEGRATE_FLUENTFORMS', 'integrate-fluentforms' );
 		define( 'FAC4WP_OPTION_INTEGRATE_NINJAFORMS', 'integrate-ninjaforms' );
 		define( 'FAC4WP_OPTION_INTEGRATE_WOOCOMMERCE', 'integrate-woocommerce' );
+		define( 'FAC4WP_OPTION_INTEGRATE_EDD', 'integrate-edd' );
 
 		$this->load_dependencies();
 		$this->set_locale();
@@ -168,6 +169,12 @@ class Fathom_Analytics_Conversions {
 		require_once plugin_dir_path( __DIR__ ) . 'admin/class-fathom-analytics-conversions-woocommerce.php';
 
 		/**
+		 * The class responsible for defining all actions that occur in the Easy Digital Downloads-specific functionality
+		 * of the plugin.
+		 */
+		require_once plugin_dir_path( __DIR__ ) . 'admin/class-fathom-analytics-conversions-edd.php';
+
+		/**
 		 * The class responsible for defining all actions that occur in the standard WP login/registration-specific functionality
 		 * side of the site.
 		 */
@@ -237,6 +244,9 @@ class Fathom_Analytics_Conversions {
 		if ( ! empty( $fac4wp_options[ FAC4WP_OPTION_INTEGRATE_WOOCOMMERCE ] ) ) {
 			new Fathom_Analytics_Conversions_Woocommerce( $this->get_plugin_name(), $this->get_version() );
 		}
+		if ( ! empty( $fac4wp_options[ FAC4WP_OPTION_INTEGRATE_EDD ] ) ) {
+			new Fathom_Analytics_Conversions_EDD( $this->get_plugin_name(), $this->get_version() );
+		}
 		if ( ! empty( $fac4wp_options['integrate-wp-login'] ) || ! empty( $fac4wp_options['integrate-wp-registration'] ) || ! empty( $fac4wp_options['integrate-wp-lost-password'] ) ) {
 			new Fathom_Analytics_Conversions_WP( $this->get_plugin_name(), $this->get_version() );
 		}
@@ -258,6 +268,8 @@ class Fathom_Analytics_Conversions {
 		$this->loader->add_action( 'admin_init', $plugin_admin, 'fac4wp_admin_init' );
 		// Admin menu page.
 		$this->loader->add_action( 'admin_menu', $plugin_admin, 'fac_admin_menu' );
+		// Settings link in the plugins list.
+		$this->loader->add_filter( 'plugin_action_links_' . $GLOBALS['fac4wp_plugin_basename'], $plugin_admin, 'fac_plugin_action_links' );
 		// Admin notices.
 		$this->loader->add_action( 'admin_notices', $plugin_admin, 'fac_admin_notices' );
 	}

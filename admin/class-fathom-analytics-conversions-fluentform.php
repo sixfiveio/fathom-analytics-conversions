@@ -55,7 +55,7 @@ class Fathom_Analytics_Conversions_Fluent_Form {
 		$this->version     = $version;
 
 		// Add form attribute.
-		add_filter( 'fluent_form_html_attributes', array( $this, 'fac_fluent_form_html_attributes' ), 10, 2 );
+		add_filter( 'fluentform/html_attributes', array( $this, 'fac_fluent_form_html_attributes' ), 10, 2 );
 
 		// Add js to track the form submission.
 		add_action( 'wp_footer', array( $this, 'enqueue_scripts' ) );
