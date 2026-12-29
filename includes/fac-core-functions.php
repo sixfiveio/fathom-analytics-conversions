@@ -21,6 +21,7 @@ $fac4wp_default_options = array(
 	FAC4WP_OPTION_INTEGRATE_FLUENTFORMS  => false,
 	FAC4WP_OPTION_INTEGRATE_NINJAFORMS   => false,
 	FAC4WP_OPTION_INTEGRATE_WOOCOMMERCE  => false,
+	FAC4WP_OPTION_INTEGRATE_EDD          => false,
 	'integrate-wp-login'                 => false,
 	'integrate-wp-registration'          => false,
 	'integrate-wp-lost-password'         => false,

@@ -37,6 +37,12 @@ $wpdb->query(
 	)
 );
 
+// Delete the Easy Digital Downloads order meta, if EDD's table exists.
+$fac_edd_table = $wpdb->prefix . 'edd_ordermeta';
+if ( $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->esc_like( $fac_edd_table ) ) ) === $fac_edd_table ) {
+	$wpdb->delete( $fac_edd_table, array( 'meta_key' => '_fac_tracked' ) );
+}
+
 // Delete post meta created by the URL tracking feature.
 $wpdb->query(
 	$wpdb->prepare(

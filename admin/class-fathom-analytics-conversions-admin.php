@@ -372,6 +372,15 @@ class Fathom_Analytics_Conversions_Admin {
 				'phase'           => FAC4WP_PHASE_STABLE,
 				'plugin_to_check' => 'woocommerce/woocommerce.php',
 			),
+			FAC4WP_OPTION_INTEGRATE_EDD          => array(
+				'label'           => __( 'Easy Digital Downloads', 'fathom-analytics-conversions' ),
+				'description'     => __( 'Check this to add a conversion from a successful order. NOTE: Fires once per order, on the confirmation or receipt page after checkout. Requires EDD 3.0 or later.', 'fathom-analytics-conversions' ),
+				'phase'           => FAC4WP_PHASE_STABLE,
+				'plugin_to_check' => array(
+					'easy-digital-downloads/easy-digital-downloads.php',
+					'easy-digital-downloads-pro/easy-digital-downloads.php',
+				),
+			),
 
 			'integrate-wp-login'         => array(
 				'label'       => __( 'Login', 'fathom-analytics-conversions' ),
@@ -501,6 +510,23 @@ class Fathom_Analytics_Conversions_Admin {
 		);
 	}
 
+	/**
+	 * Add a link to the settings page in the plugins list.
+	 *
+	 * @param array $links The plugin action links.
+	 *
+	 * @return array
+	 * @since    1.2.2
+	 */
+	public function fac_plugin_action_links( $links ) {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return $links;
+		}
+
+		$settings_link = '<a href="' . esc_url( admin_url( 'options-general.php?page=' . FAC4WP_ADMINSLUG ) ) . '">' . esc_html__( 'Settings', 'fathom-analytics-conversions' ) . '</a>';
+
+		return array_merge( array( 'settings' => $settings_link ), $links );
+	}
 
 	/**
 	 * Output the settings page.
