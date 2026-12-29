@@ -1,5 +1,4 @@
 <?php
-
 /**
  * The standard WP login/registration-specific functionality of the plugin.
  *
@@ -9,6 +8,8 @@
  * @package    Fathom_Analytics_Conversions
  * @subpackage Fathom_Analytics_Conversions/wp-login-registration
  */
+
+// phpcs:disable WordPress.Files.FileName -- Renaming the file could break code that loads it directly.
 
 /**
  * The woocommerce-specific functionality of the plugin.
@@ -54,30 +55,45 @@ class Fathom_Analytics_Conversions_Classes_IDs {
 		$this->version     = $version;
 
 		// Add default option.
-		add_filter( 'fac4wp_global_reload_options', [
-			$this,
-			'fac4wp_global_reload_options_classes_ids',
-		] );
+		add_filter(
+			'fac4wp_global_reload_options',
+			array(
+				$this,
+				'fac4wp_global_reload_options_classes_ids',
+			)
+		);
 
 		// Add the settings field.
-		add_action( 'fac_settings_field_before_submit_button', [
-			$this,
-			'fac_settings_field_classes_ids',
-		] );
+		add_action(
+			'fac_settings_field_before_submit_button',
+			array(
+				$this,
+				'fac_settings_field_classes_ids',
+			)
+		);
 
 		// Save the data.
-		add_action( 'admin_init', [
-			$this,
-			'fac_settings_field_save_classes_ids',
-		] );
+		add_action(
+			'admin_init',
+			array(
+				$this,
+				'fac_settings_field_save_classes_ids',
+			)
+		);
 
 		// Check to add event id to new form.
-		add_action( 'wp_footer', [ $this, 'fac_classes_ids_footer_script' ] );
-
+		add_action( 'wp_footer', array( $this, 'fac_classes_ids_footer_script' ) );
 	}
 
+	/**
+	 * Add the classes and IDs setting to the default options.
+	 *
+	 * @param array $default_options The default options.
+	 *
+	 * @return array
+	 */
 	public function fac4wp_global_reload_options_classes_ids( $default_options ) {
-		$default_options['classes_ids'] = [];
+		$default_options['classes_ids'] = array();
 
 		return $default_options;
 	}
@@ -89,27 +105,27 @@ class Fathom_Analytics_Conversions_Classes_IDs {
 	 */
 	public function fac_settings_field_classes_ids() {
 
-		$optionsName = 'fac4wp-options';
-		$options     = get_option( 'fac4wp-options', [] );
-		$settings    = isset( $options['classes_ids'] ) ? $options['classes_ids'] : [];
+		$options_name = 'fac4wp-options';
+		$options     = get_option( 'fac4wp-options', array() );
+		$settings    = isset( $options['classes_ids'] ) ? $options['classes_ids'] : array();
 		$counter  = 0;
 		if ( is_array( $settings ) ) {
 			$counter = count( $settings );
 		}
 		?>
-        <table class="form-table">
-            <tbody>
-            <tr>
-                <th><?php echo 'Classes/IDs'; ?></th>
-                <td>
-                    <table>
-                        <thead>
-                        <th>Event Name</th>
-                        <th>Link Class</th>
-                        <th>Value</th>
-                        <th></th>
-                        </thead>
-                        <tbody>
+		<table class="form-table">
+			<tbody>
+			<tr>
+				<th><?php echo 'Classes/IDs'; ?></th>
+				<td>
+					<table>
+						<thead>
+						<th>Event Name</th>
+						<th>Link Class</th>
+						<th>Value</th>
+						<th></th>
+						</thead>
+						<tbody>
 						<?php
 						if ( is_array( $settings ) && count( $settings ) > 0 ) {
 							$i = 0;
@@ -121,16 +137,16 @@ class Fathom_Analytics_Conversions_Classes_IDs {
 								echo '<tr class="table_row">';
 								echo '<td>';
 								echo '<input type="text"
-                                           name="fac4wp-options[classes_ids][' . $i . '][name]" value="' . esc_attr( $row['name'] ) . '"
-                                           class="classes_ids_name" ' . $required . '></td>';
+                                           name="fac4wp-options[classes_ids][' . esc_attr( $i ) . '][name]" value="' . esc_attr( $row['name'] ) . '"
+                                           class="classes_ids_name" ' . esc_attr( $required ) . '></td>';
 								echo '<td class="classes_ids_class_td">
-                                    <input type="text" name="fac4wp-options[classes_ids][' . $i . '][class]" value="' . esc_attr( $row['class'] ) . '"
-                                           id="course_' . $i . '"
-                                           class="classes_ids_class" ' . $required . '>';
+                                    <input type="text" name="fac4wp-options[classes_ids][' . esc_attr( $i ) . '][class]" value="' . esc_attr( $row['class'] ) . '"
+                                           id="course_' . esc_attr( $i ) . '"
+                                           class="classes_ids_class" ' . esc_attr( $required ) . '>';
 								echo '</td>';
 								echo '<td>';
 								echo '<input type="number"
-                                           name="fac4wp-options[classes_ids][' . $i . '][value]"
+                                           name="fac4wp-options[classes_ids][' . esc_attr( $i ) . '][value]"
                                            value="' . esc_attr( $row['value'] ) . '"
                                            class="classes_ids_value">
                                 </td>
@@ -138,47 +154,49 @@ class Fathom_Analytics_Conversions_Classes_IDs {
                                     <a href="#" class="removeRow">Remove</a>
                                 </td>
                             </tr>';
-								$i ++;
+								$i++;
 							}
 						} else {
 							?>
-                            <tr class="table_row">
-                                <td>
-                                    <input type="text"
-                                           name="<?php echo $optionsName; ?>[classes_ids][0][name]"
-                                           class="classes_ids_name"></td>
-                                <td class="classes_ids_class_td">
-                                    <input type="text"
-                                           name="<?php echo $optionsName; ?>[classes_ids][0][class]"
-                                           id="class_0"
-                                           class="classes_ids_class">
-                                </td>
-                                <td>
-                                    <input type="number"
-                                           name="<?php echo $optionsName; ?>[classes_ids][0][value]"
-                                           value=""
-                                           class="classes_ids_value">
-                                </td>
-                                <td>
-                                    <a href="#" class="removeRow">Remove</a>
-                                </td>
-                            </tr>
+							<tr class="table_row">
+								<td>
+									<input type="text"
+										   name="<?php echo esc_attr( $options_name ); ?>[classes_ids][0][name]"
+										   class="classes_ids_name"></td>
+								<td class="classes_ids_class_td">
+									<input type="text"
+										   name="<?php echo esc_attr( $options_name ); ?>[classes_ids][0][class]"
+										   id="class_0"
+										   class="classes_ids_class">
+								</td>
+								<td>
+									<input type="number"
+										   name="<?php echo esc_attr( $options_name ); ?>[classes_ids][0][value]"
+										   value=""
+										   class="classes_ids_value">
+								</td>
+								<td>
+									<a href="#" class="removeRow">Remove</a>
+								</td>
+							</tr>
 							<?php
 						}
 						?>
-                        </tbody>
-                    </table>
+						</tbody>
+					</table>
 					<?php
-					echo '<button name="" value="" class="addNewRow" data-counter="' . ( $counter + 1 ) . '">New Row</button>';
+					echo '<button name="" value="" class="addNewRow" data-counter="' . esc_attr( $counter + 1 ) . '">New Row</button>';
 					?>
-                </td>
-            </tr>
-            </tbody>
-        </table>
+				</td>
+			</tr>
+			</tbody>
+		</table>
 		<?php
 	}
 
-	// Save.
+	/**
+	 * Save the classes and IDs setting.
+	 */
 	public function fac_settings_field_save_classes_ids() {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			return;
@@ -189,13 +207,20 @@ class Fathom_Analytics_Conversions_Classes_IDs {
 			// Verify the Settings API nonce to prevent CSRF.
 			check_admin_referer( 'fac4wp-admin-group-options' );
 
-			$submittedData = (array) $_POST['fac4wp-options'];
-			$submittedData = $this->fac4wp_sanitize_options( $submittedData );
-			update_option( 'fac4wp-options', $submittedData );
+			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Sanitized by fac4wp_sanitize_options() below.
+			$submitted_data = (array) wp_unslash( $_POST['fac4wp-options'] );
+			$submitted_data = $this->fac4wp_sanitize_options( $submitted_data );
+			update_option( 'fac4wp-options', $submitted_data );
 		}
 	}
 
-	// Sanitize.
+	/**
+	 * Sanitize the submitted options.
+	 *
+	 * @param array $options The submitted options.
+	 *
+	 * @return array
+	 */
 	public function fac4wp_sanitize_options( $options ) {
 		$output = fac4wp_reload_options();
 		foreach ( $output as $option_name => $option_value ) {
@@ -204,39 +229,34 @@ class Fathom_Analytics_Conversions_Classes_IDs {
 			} else {
 				$new_option_value = '';
 			}
-			// site ID
-			if ( $option_name === FAC_OPTION_SITE_ID ) {
+			// Site ID.
+			if ( FAC_OPTION_SITE_ID === $option_name ) {
 
 				if ( empty( $output[ FAC_OPTION_INSTALLED_TC ] ) ) {
 					unset( $output[ $option_name ] );
 				} else {
 					$output[ $option_name ] = $new_option_value;
 				}
-			} elseif ( substr( $option_name, 0, 10 ) == 'integrate-' ) {
+			} elseif ( 'integrate-' == substr( $option_name, 0, 10 ) ) {
 				$output[ $option_name ] = (bool) $new_option_value;
 
-				// anything else
+				// Anything else.
 			} else {
 				switch ( gettype( $option_value ) ) {
 					case 'boolean':
-					{
 						$output[ $option_name ] = (bool) $new_option_value;
 
 						break;
-					}
 
 					case 'integer':
-					{
 						$output[ $option_name ] = (int) $new_option_value;
 
 						break;
-					}
 
 					case 'array':
-					{
 						foreach ( $new_option_value as $v ) {
 							if ( is_array( $v ) ) {
-								$sv = [];
+								$sv = array();
 								foreach ( $v as $_k => $_v ) {
 									$sv[ $_k ] = sanitize_text_field( $_v );
 								}
@@ -245,18 +265,13 @@ class Fathom_Analytics_Conversions_Classes_IDs {
 								$output[ $option_name ][] = sanitize_text_field( $v );
 							}
 						}
-						//$output[ $option_name ] = (int) $new_option_value;
 
 						break;
-					}
 
 					default:
-					{
 						$output[ $option_name ] = sanitize_text_field( $new_option_value );
-					}
 				}
 			}
-
 		}
 
 		return $output;
@@ -270,10 +285,10 @@ class Fathom_Analytics_Conversions_Classes_IDs {
 	public function fac_classes_ids_footer_script() {
 		if ( is_fac_fathom_analytic_active() && ! fac_fathom_is_excluded_from_tracking() ) {
 			// Admin settings.
-			$ad_Options  = get_option( 'fac4wp-options', [] );
-			$classes_ids = isset( $ad_Options['classes_ids'] ) ? $ad_Options['classes_ids'] : [];
+			$ad_options  = get_option( 'fac4wp-options', array() );
+			$classes_ids = isset( $ad_options['classes_ids'] ) ? $ad_options['classes_ids'] : array();
 			if ( is_array( $classes_ids ) && count( $classes_ids ) > 0 ) {
-				$track_event = [];
+				$track_event = array();
 				foreach ( $classes_ids as $row ) {
 
 					$name      = trim( $row['name'] );
@@ -283,11 +298,11 @@ class Fathom_Analytics_Conversions_Classes_IDs {
 					$a_classes = explode( ',', $classes );
 					foreach ( $a_classes as $class ) {
 						if ( ! empty( $class ) ) {
-							$track_event[] = [
+							$track_event[] = array(
 								trim( $class ),
 								$name,
 								$value,
-							];
+							);
 						}
 					}
 				}
@@ -295,16 +310,16 @@ class Fathom_Analytics_Conversions_Classes_IDs {
 				if ( count( $track_event ) > 0 ) {
 					$js  = 'window.addEventListener("load", (event) => {' . "\n\t";
 					foreach ( $track_event as $k => $event ) {
-                        if( empty( $event ) ) {
-                            continue;
-                        }
+						if ( empty( $event ) ) {
+							continue;
+						}
 						if ( strpos( $event[0], '#' ) === 0 ) {
 							$id  = substr( $event[0], 1 );
 							$js .= 'const id_' . $k . ' = document.getElementById(' . wp_json_encode( $id ) . ');' . "\n\t";
 							$js .= 'if( id_' . $k . ' ) {' . "\n\t\t";
 							$js .= 'id_' . $k . '.addEventListener("click", () => {';
 							$js .= '
-            fathom.trackEvent(' . wp_json_encode( $event[1] ) . ', {_value: ' . intval( $event[2] ) . '});';
+            window.fathom?.trackEvent?.(' . wp_json_encode( $event[1] ) . ', {_value: ' . intval( $event[2] ) . '});';
 							$js .= '
 	    });' . "\n\t";
 							$js .= '}' . "\n\t";
@@ -313,7 +328,7 @@ class Fathom_Analytics_Conversions_Classes_IDs {
 							$js .= '
         item.addEventListener("click", event => {';
 							$js .= '
-            fathom.trackEvent(' . wp_json_encode( $event[1] ) . ', {_value: ' . intval( $event[2] ) . '});';
+            window.fathom?.trackEvent?.(' . wp_json_encode( $event[1] ) . ', {_value: ' . intval( $event[2] ) . '});';
 							$js .= '
 	    });';
 							$js .= '
@@ -322,14 +337,16 @@ class Fathom_Analytics_Conversions_Classes_IDs {
 					}
 					$js .= '});';
 
-					wp_print_inline_script_tag( $js, [
-						'id'                      => 'fac-classes-ids',
-						'data-cfasync'            => 'false',
-						'data-pagespeed-no-defer' => true,
-					] );
+					wp_print_inline_script_tag(
+						$js,
+						array(
+							'id'                      => 'fac-classes-ids',
+							'data-cfasync'            => 'false',
+							'data-pagespeed-no-defer' => true,
+						)
+					);
 				}
 			}
 		}
 	}
-
 }

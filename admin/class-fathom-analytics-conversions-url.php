@@ -53,12 +53,12 @@ class Fathom_Analytics_Conversions_URL {
 		$this->version     = $version;
 
 		// Adds a meta box to one or more screens.
-		add_action( 'add_meta_boxes', [ $this, 'fac_add_meta_boxes' ] );
+		add_action( 'add_meta_boxes', array( $this, 'fac_add_meta_boxes' ) );
 		// Save the meta when post is saved.
-		add_action( 'save_post', [ $this, 'fac_save_post' ] );
+		add_action( 'save_post', array( $this, 'fac_save_post' ) );
 
 		// Render JS.
-		add_action( 'wp_footer', [ $this, 'fac_url_wp_footer' ], 100 );
+		add_action( 'wp_footer', array( $this, 'fac_url_wp_footer' ), 100 );
 	}
 
 	/**
@@ -70,12 +70,13 @@ class Fathom_Analytics_Conversions_URL {
 		$screens = get_post_types();
 		foreach ( $screens as $screen ) {
 			if ( is_post_type_viewable( $screen ) ) {
-				add_meta_box( 'fac-meta-box',
+				add_meta_box(
+					'fac-meta-box',
 					__( 'Fathom Analytics', 'fathom-analytics-conversions' ),
-					[
+					array(
 						$this,
 						'fac_display_callback',
-					],
+					),
 					$screen,
 					'side'
 				);
@@ -93,46 +94,49 @@ class Fathom_Analytics_Conversions_URL {
 		wp_nonce_field( 'fac_box_nonce_action', 'fac_box_nonce' );
 
 		// Use get_post_meta to retrieve an existing value from the database.
-		$value      = get_post_meta( $post->ID, '_fac_url_page', TRUE );
-		$event_name = get_post_meta( $post->ID, '_fac_url_event_name', TRUE );
+		$value      = get_post_meta( $post->ID, '_fac_url_page', true );
+		$event_name = get_post_meta( $post->ID, '_fac_url_event_name', true );
 		if ( empty( $event_name ) ) {
 			$title      = get_the_title( $post );
 			$event_name = $title . ' - ' . $post->ID;
 		}
-		$event_name_css = $value == '1' ? '' : 'display: none !important;';
+		$event_name_css = '1' == $value ? '' : 'display: none !important;';
 		?>
-        <label class="link_to_fathom_event_title"
-               style="margin-bottom: 8px;display: block;font-weight: 500;">
+		<label class="link_to_fathom_event_title"
+			   style="margin-bottom: 8px;display: block;font-weight: 500;">
 			<?php esc_html_e( 'Link to Fathom Event', 'fathom-analytics-conversions' ); ?>
-        </label>
-        <div class="link_to_fathom_event" style="margin-bottom: 16px;">
-            <label for="link_to_fathom_event">
-                <input type="checkbox" id="link_to_fathom_event" class=""
-                       name="link_to_fathom_event"
-                       value="1" <?php checked( $value ); ?> />
+		</label>
+		<div class="link_to_fathom_event" style="margin-bottom: 16px;">
+			<label for="link_to_fathom_event">
+				<input type="checkbox" id="link_to_fathom_event" class=""
+					   name="link_to_fathom_event"
+					   value="1" <?php checked( $value ); ?> />
 				<?php esc_html_e( 'Add Fathom Event conversations every time this page is visited.', 'fathom-analytics-conversions' ); ?>
-            </label>
-        </div>
-        <div class="link_to_fathom_event_name_field"
-             style="<?php echo esc_attr( $event_name_css ); ?>">
-            <label for="link_to_fathom_event_name"
-                   style="margin-bottom: 8px;display: block;font-weight: 500;">
+			</label>
+		</div>
+		<div class="link_to_fathom_event_name_field"
+			 style="<?php echo esc_attr( $event_name_css ); ?>">
+			<label for="link_to_fathom_event_name"
+				   style="margin-bottom: 8px;display: block;font-weight: 500;">
 				<?php esc_html_e( 'Event Name', 'fathom-analytics-conversions' ); ?>
-            </label>
-            <div class="link_to_fathom_event_name components-form-token-field__input-container">
-                <input type="text" id="link_to_fathom_event_name"
-                       class="components-form-token-field__input"
-                       name="link_to_fathom_event_name"
-                       value="<?php echo esc_attr( $event_name ); ?>"/>
-            </div>
-        </div>
+			</label>
+			<div class="link_to_fathom_event_name components-form-token-field__input-container">
+				<input type="text" id="link_to_fathom_event_name"
+					   class="components-form-token-field__input"
+					   name="link_to_fathom_event_name"
+					   value="<?php echo esc_attr( $event_name ); ?>"/>
+			</div>
+		</div>
 		<?php
-		wp_print_inline_script_tag( 'jQuery(document).ready(function ($) {
+		wp_print_inline_script_tag(
+			'jQuery(document).ready(function ($) {
 			$("#link_to_fathom_event").on("change", function () {
 				if (this.checked) $(".link_to_fathom_event_name_field").show(100);
 				else $(".link_to_fathom_event_name_field").hide(100);
 			});
-		});', [ 'id' => 'fac-url-meta-toggle' ] );
+		});',
+			array( 'id' => 'fac-url-meta-toggle' )
+		);
 		?>
 		<?php
 	}
@@ -146,7 +150,7 @@ class Fathom_Analytics_Conversions_URL {
 		$is_autosave = wp_is_post_autosave( $post_id );
 		$is_revision = wp_is_post_revision( $post_id );
 		// Check meta box nonce.
-		if ( $is_autosave || $is_revision || ! isset( $_POST['fac_box_nonce'] ) || ! wp_verify_nonce( $_POST['fac_box_nonce'], 'fac_box_nonce_action' ) ) {
+		if ( $is_autosave || $is_revision || ! isset( $_POST['fac_box_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['fac_box_nonce'] ) ), 'fac_box_nonce_action' ) ) {
 			return;
 		}
 
@@ -186,21 +190,23 @@ class Fathom_Analytics_Conversions_URL {
 		global $post;
 		if ( is_singular() && is_fac_fathom_analytic_active() && ! fac_fathom_is_excluded_from_tracking() ) {
 			$post_id    = $post->ID;
-			$track_page = get_post_meta( $post_id, '_fac_url_page', TRUE );
-			$event_name = get_post_meta( $post_id, '_fac_url_event_name', TRUE );
+			$track_page = get_post_meta( $post_id, '_fac_url_page', true );
+			$event_name = get_post_meta( $post_id, '_fac_url_event_name', true );
 			$event_name = ! empty( $event_name ) ? $event_name : get_the_title( $post ) . ' - ' . $post_id;
 			if ( $track_page && $event_name ) {
 				$js = 'window.addEventListener(\'load\', (event) => {
-                        fathom.trackEvent(' . wp_json_encode( $event_name ) . ');
+                        window.fathom?.trackEvent?.(' . wp_json_encode( $event_name ) . ');
                     });';
 
-				wp_print_inline_script_tag( $js, [
-					'id'                      => 'fac-page-url',
-					'data-cfasync'            => 'false',
-					'data-pagespeed-no-defer' => true,
-				] );
+				wp_print_inline_script_tag(
+					$js,
+					array(
+						'id'                      => 'fac-page-url',
+						'data-cfasync'            => 'false',
+						'data-pagespeed-no-defer' => true,
+					)
+				);
 			}
 		}
 	}
-
 }

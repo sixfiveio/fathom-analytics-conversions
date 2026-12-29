@@ -11,6 +11,9 @@
 
 defined( 'ABSPATH' ) || exit;
 
+/**
+ * Cached access to the plugin options.
+ */
 class FAC_Options {
 
 	/**

@@ -1,5 +1,4 @@
 <?php
-
 /**
  * The file that defines the core plugin class
  *
@@ -69,8 +68,7 @@ class Fathom_Analytics_Conversions {
 	public function __construct() {
 		if ( defined( 'FATHOM_ANALYTICS_CONVERSIONS_VERSION' ) ) {
 			$this->version = FATHOM_ANALYTICS_CONVERSIONS_VERSION;
-		}
-		else {
+		} else {
 			$this->version = '1.2';
 		}
 		$this->plugin_name = 'fathom-analytics-conversions';
@@ -79,8 +77,6 @@ class Fathom_Analytics_Conversions {
 		define( 'FAC4WP_OPTION_API_KEY_CODE', 'fac-api-key-code' );
 		define( 'FAC_OPTION_SITE_ID', 'fac-site-id' );
 		define( 'FAC_OPTION_INSTALLED_TC', 'installed-tracking-code-elsewhere' );
-		//define( 'FAC_FATHOM_TRACK_ADMIN', 'fac-fathom-track-admin' );
-		//define( 'FAC_EXCLUDE_ROLES', 'fac-fathom-exclude-roles' );
 
 		define( 'FAC4WP_OPTION_INTEGRATE_WPCF7', 'integrate-wpcf7' );
 		define( 'FAC4WP_OPTION_INTEGRATE_WPFORMS', 'integrate-wpforms' );
@@ -92,7 +88,6 @@ class Fathom_Analytics_Conversions {
 		$this->load_dependencies();
 		$this->set_locale();
 		$this->define_admin_hooks();
-
 	}
 
 	/**
@@ -101,7 +96,7 @@ class Fathom_Analytics_Conversions {
 	 * Include the following files that make up the plugin:
 	 *
 	 * - Fathom_Analytics_Conversions_Loader. Orchestrates the hooks of the plugin.
-	 * - Fathom_Analytics_Conversions_i18n. Defines internationalization functionality.
+	 * - Fathom_Analytics_Conversions_I18n. Defines internationalization functionality.
 	 * - Fathom_Analytics_Conversions_Admin. Defines all hooks for the admin area.
 	 * - Fathom_Analytics_Conversions_Public. Defines all hooks for the public side of the site.
 	 *
@@ -117,72 +112,72 @@ class Fathom_Analytics_Conversions {
 		 * The class responsible for orchestrating the actions and filters of the
 		 * core plugin.
 		 */
-		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/class-fathom-analytics-conversions-loader.php';
+		require_once plugin_dir_path( __DIR__ ) . 'includes/class-fathom-analytics-conversions-loader.php';
 
 		/**
 		 * The class responsible for defining internationalization functionality
 		 * of the plugin.
 		 */
-		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/class-fathom-analytics-conversions-i18n.php';
+		require_once plugin_dir_path( __DIR__ ) . 'includes/class-fathom-analytics-conversions-i18n.php';
 
 		/**
 		 * The class responsible for defining all actions that occur in the admin area.
 		 */
-		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/class-fathom-analytics-conversions-admin.php';
+		require_once plugin_dir_path( __DIR__ ) . 'admin/class-fathom-analytics-conversions-admin.php';
 
 		/**
 		 * The class responsible for defining all actions that occur in the plugin Contact Form 7
 		 * side of the site.
 		 */
-		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/class-fathom-analytics-conversions-wpcf7.php';
+		require_once plugin_dir_path( __DIR__ ) . 'admin/class-fathom-analytics-conversions-wpcf7.php';
 
 		/**
 		 * The class responsible for defining all actions that occur in the plugin WPForms
 		 * side of the site.
 		 */
-		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/class-fathom-analytics-conversions-wpforms.php';
+		require_once plugin_dir_path( __DIR__ ) . 'admin/class-fathom-analytics-conversions-wpforms.php';
 
 		/**
 		 * The class responsible for defining all actions that occur in the plugin Gravity Forms
 		 * side of the site.
 		 */
-		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/class-fathom-analytics-conversions-gravityforms.php';
+		require_once plugin_dir_path( __DIR__ ) . 'admin/class-fathom-analytics-conversions-gravityforms.php';
 
 		/**
 		 * The class responsible for defining all actions that occur in the URL-specific functionality
 		 * side of the site.
 		 */
-		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/class-fathom-analytics-conversions-url.php';
+		require_once plugin_dir_path( __DIR__ ) . 'admin/class-fathom-analytics-conversions-url.php';
 
 		/**
 		 * The class responsible for defining all actions that occur in the fluentform-specific functionality
 		 * side of the site.
 		 */
-		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/class-fathom-analytics-conversions-fluentform.php';
+		require_once plugin_dir_path( __DIR__ ) . 'admin/class-fathom-analytics-conversions-fluentform.php';
 
 		/**
 		 * The class responsible for defining all actions that occur in the ninja-forms-specific functionality
 		 * side of the site.
 		 */
-		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/class-fathom-analytics-conversions-ninja-forms.php';
+		require_once plugin_dir_path( __DIR__ ) . 'admin/class-fathom-analytics-conversions-ninja-forms.php';
 
 		/**
 		 * The class responsible for defining all actions that occur in the woocommerce-specific functionality
 		 * side of the site.
 		 */
-		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/class-fathom-analytics-conversions-woocommerce.php';
+		require_once plugin_dir_path( __DIR__ ) . 'admin/class-fathom-analytics-conversions-woocommerce.php';
 
 		/**
 		 * The class responsible for defining all actions that occur in the standard WP login/registration-specific functionality
 		 * side of the site.
 		 */
-		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/class-fac-wp-login-registration.php';
+		require_once plugin_dir_path( __DIR__ ) . 'admin/class-fac-wp-login-registration.php';
 
 		/**
 		 * The class responsible for defining all actions that occur in the standard WP login/registration-specific functionality
 		 * side of the site.
 		 */
-		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/class-fac-classes-ids.php';
+		require_once plugin_dir_path( __DIR__ ) . 'admin/class-fac-classes-ids.php';
 
 		/**
 		 * The core functions available on both the front-end and admin
@@ -191,15 +186,12 @@ class Fathom_Analytics_Conversions {
 		require_once FAC4WP_PATH . '/includes/fac-core-functions.php';
 
 		$this->loader = new Fathom_Analytics_Conversions_Loader();
-
-
-
 	}
 
 	/**
 	 * Define the locale for this plugin for internationalization.
 	 *
-	 * Uses the Fathom_Analytics_Conversions_i18n class in order to set the domain and to register the hook
+	 * Uses the Fathom_Analytics_Conversions_I18n class in order to set the domain and to register the hook
 	 * with WordPress.
 	 *
 	 * @since    1.0.0
@@ -207,10 +199,9 @@ class Fathom_Analytics_Conversions {
 	 */
 	private function set_locale() {
 
-		$plugin_i18n = new Fathom_Analytics_Conversions_i18n();
+		$plugin_i18n = new Fathom_Analytics_Conversions_I18n();
 
 		$this->loader->add_action( 'init', $plugin_i18n, 'load_plugin_textdomain' );
-
 	}
 
 	/**
@@ -269,7 +260,6 @@ class Fathom_Analytics_Conversions {
 		$this->loader->add_action( 'admin_menu', $plugin_admin, 'fac_admin_menu' );
 		// Admin notices.
 		$this->loader->add_action( 'admin_notices', $plugin_admin, 'fac_admin_notices' );
-
 	}
 
 	/**
@@ -311,5 +301,4 @@ class Fathom_Analytics_Conversions {
 	public function get_version() {
 		return $this->version;
 	}
-
 }
