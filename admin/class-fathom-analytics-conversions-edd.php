@@ -3,7 +3,7 @@
  * The Easy Digital Downloads-specific functionality of the plugin.
  *
  * @link       https://www.fathomconversions.com
- * @since      1.3
+ * @since      1.2.2
  *
  * @package    Fathom_Analytics_Conversions
  * @subpackage Fathom_Analytics_Conversions/edd
@@ -23,7 +23,7 @@ class Fathom_Analytics_Conversions_EDD {
 	/**
 	 * Order meta key that marks an order as already sent to Fathom.
 	 *
-	 * @since    1.3
+	 * @since    1.2.2
 	 */
 	const TRACKED_META_KEY = '_fac_tracked';
 
@@ -31,7 +31,7 @@ class Fathom_Analytics_Conversions_EDD {
 	 * The ID of this plugin.
 	 *
 	 * @var      string $plugin_name The ID of this plugin.
-	 * @since    1.3
+	 * @since    1.2.2
 	 * @access   private
 	 */
 	private $plugin_name;
@@ -40,7 +40,7 @@ class Fathom_Analytics_Conversions_EDD {
 	 * The version of this plugin.
 	 *
 	 * @var      string $version The current version of this plugin.
-	 * @since    1.3
+	 * @since    1.2.2
 	 * @access   private
 	 */
 	private $version;
@@ -51,7 +51,7 @@ class Fathom_Analytics_Conversions_EDD {
 	 * @param string $plugin_name The name of this plugin.
 	 * @param string $version The version of this plugin.
 	 *
-	 * @since    1.3
+	 * @since    1.2.2
 	 */
 	public function __construct( $plugin_name, $version ) {
 
@@ -67,7 +67,7 @@ class Fathom_Analytics_Conversions_EDD {
 	 *
 	 * @param \EDD\Orders\Order $order The order being shown.
 	 *
-	 * @since    1.3
+	 * @since    1.2.2
 	 */
 	public function fac_edd_order_receipt( $order ) {
 		// Check these first, so an order is not marked as tracked when no event is sent.
@@ -104,7 +104,7 @@ class Fathom_Analytics_Conversions_EDD {
 	 * @param \EDD\Orders\Order $order The order being shown.
 	 *
 	 * @return bool
-	 * @since    1.3
+	 * @since    1.2.2
 	 */
 	private function is_new_purchase( $order ) {
 		if ( 'complete' !== $order->status ) {

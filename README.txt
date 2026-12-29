@@ -4,7 +4,7 @@ Donate link: https://www.fathomconversions.com
 Tags: analytics, events, conversions, fathom
 Requires at least: 5.9
 Tested up to: 7.2
-Stable tag: 1.3
+Stable tag: 1.2.2
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -260,8 +260,9 @@ These functions are available for checking the plugin state:
 
 == Changelog ==
 
-= 1.3 =
+= 1.2.2 =
 * Feature: Easy Digital Downloads support, adding order total to the event. Requires EDD 3.0 or later.
+* Improvement: Added a Settings link to the plugins list.
 * Compatibility: Replaced a deprecated Fluent Forms hook. Form names in events now need Fluent Forms 4.3.22 or later.
 
 = 1.2.1 =

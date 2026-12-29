@@ -268,6 +268,8 @@ class Fathom_Analytics_Conversions {
 		$this->loader->add_action( 'admin_init', $plugin_admin, 'fac4wp_admin_init' );
 		// Admin menu page.
 		$this->loader->add_action( 'admin_menu', $plugin_admin, 'fac_admin_menu' );
+		// Settings link in the plugins list.
+		$this->loader->add_filter( 'plugin_action_links_' . $GLOBALS['fac4wp_plugin_basename'], $plugin_admin, 'fac_plugin_action_links' );
 		// Admin notices.
 		$this->loader->add_action( 'admin_notices', $plugin_admin, 'fac_admin_notices' );
 	}

@@ -510,6 +510,23 @@ class Fathom_Analytics_Conversions_Admin {
 		);
 	}
 
+	/**
+	 * Add a link to the settings page in the plugins list.
+	 *
+	 * @param array $links The plugin action links.
+	 *
+	 * @return array
+	 * @since    1.2.2
+	 */
+	public function fac_plugin_action_links( $links ) {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return $links;
+		}
+
+		$settings_link = '<a href="' . esc_url( admin_url( 'options-general.php?page=' . FAC4WP_ADMINSLUG ) ) . '">' . esc_html__( 'Settings', 'fathom-analytics-conversions' ) . '</a>';
+
+		return array_merge( array( 'settings' => $settings_link ), $links );
+	}
 
 	/**
 	 * Output the settings page.
