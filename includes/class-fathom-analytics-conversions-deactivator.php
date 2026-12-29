@@ -9,6 +9,9 @@
  * @subpackage Fathom_Analytics_Conversions/includes
  */
 
+/**
+ * Runs on plugin deactivation.
+ */
 class Fathom_Analytics_Conversions_Deactivator {
 
 	/**
@@ -19,7 +22,5 @@ class Fathom_Analytics_Conversions_Deactivator {
 	 * @since    1.0.0
 	 */
 	public static function deactivate() {
-
 	}
-
 }

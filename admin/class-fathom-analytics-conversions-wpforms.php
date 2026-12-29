@@ -1,5 +1,4 @@
 <?php
-
 /**
  * The WPForms-specific functionality of the plugin.
  *
@@ -54,21 +53,25 @@ class Fathom_Analytics_Conversions_WPForms {
 		$this->version     = $version;
 
 		// Add custom form attribute - form title.
-		add_filter( 'wpforms_frontend_form_atts', [
-			$this,
-			'fac_wpforms_frontend_form_atts',
-		], 10, 2 );
+		add_filter(
+			'wpforms_frontend_form_atts',
+			array(
+				$this,
+				'fac_wpforms_frontend_form_atts',
+			),
+			10,
+			2
+		);
 
 		// Add js to track the form submission.
-		//add_action( 'wp_enqueue_scripts', [ $this, 'enqueue_scripts' ] );
-		add_action( 'wp_footer', [ $this, 'enqueue_scripts' ] );
-
+		add_action( 'wp_footer', array( $this, 'enqueue_scripts' ) );
 	}
 
 	/**
 	 * Add custom form attribute - form title.
 	 *
-	 * @param array $atts Array of attributes.
+	 * @param array $form_atts Array of form attributes.
+	 * @param array $form_data The form data and settings.
 	 *
 	 * @since    1.2
 	 */
@@ -96,19 +99,21 @@ class Fathom_Analytics_Conversions_WPForms {
                 var wpFormsId = e.target.dataset.formid,
                     wpFormsTitle = e.target.dataset.formName,
 	                event_name = wpFormsTitle + " [" + wpFormsId + "]";
-                fathom.trackEvent(event_name);
+                window.fathom?.trackEvent?.(event_name);
             });
         }
     });';
 				$js .= '});';
 
-				wp_print_inline_script_tag( $js, [
-					'id'                      => 'fac-wpforms',
-					'data-cfasync'            => 'false',
-					'data-pagespeed-no-defer' => true,
-				] );
+				wp_print_inline_script_tag(
+					$js,
+					array(
+						'id'                      => 'fac-wpforms',
+						'data-cfasync'            => 'false',
+						'data-pagespeed-no-defer' => true,
+					)
+				);
 			}
 		}
 	}
-
 }

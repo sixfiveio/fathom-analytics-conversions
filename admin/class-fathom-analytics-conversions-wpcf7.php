@@ -1,5 +1,4 @@
 <?php
-
 /**
  * The CF7-specific functionality of the plugin.
  *
@@ -54,15 +53,16 @@ class Fathom_Analytics_Conversions_WPCF7 {
 		$this->version     = $version;
 
 		// Add form attribute.
-		add_filter( 'wpcf7_form_additional_atts', [
-			$this,
-			'fac_wpcf7_form_additional_atts',
-		] );
+		add_filter(
+			'wpcf7_form_additional_atts',
+			array(
+				$this,
+				'fac_wpcf7_form_additional_atts',
+			)
+		);
 
 		// Add js to track the form submission.
-		//add_action( 'wp_enqueue_scripts', [ $this, 'enqueue_scripts' ] );
-		add_action( 'wp_footer', [ $this, 'enqueue_scripts' ] );
-
+		add_action( 'wp_footer', array( $this, 'enqueue_scripts' ) );
 	}
 
 	/**
@@ -93,17 +93,19 @@ class Fathom_Analytics_Conversions_WPCF7 {
 				$js  = 'window.addEventListener("load", (event) => {' . "\n\t";
 				$js .= 'document.addEventListener( "wpcf7mailsent", function( e ) {' . "\n\t\t";
 				$js .= 'let form_name = e.target.dataset.name;' . "\n\t\t";
-				$js .= 'fathom.trackEvent(form_name +" ["+e.detail.contactFormId+"]");' . "\n\t";
+				$js .= 'window.fathom?.trackEvent?.(form_name +" ["+e.detail.contactFormId+"]");' . "\n\t";
 				$js .= '}, false );' . "\n\t";
 				$js .= '});';
 
-				wp_print_inline_script_tag( $js, [
-					'id'                      => 'fac-wpcf7',
-					'data-cfasync'            => 'false',
-					'data-pagespeed-no-defer' => true,
-				] );
+				wp_print_inline_script_tag(
+					$js,
+					array(
+						'id'                      => 'fac-wpcf7',
+						'data-cfasync'            => 'false',
+						'data-pagespeed-no-defer' => true,
+					)
+				);
 			}
 		}
 	}
-
 }

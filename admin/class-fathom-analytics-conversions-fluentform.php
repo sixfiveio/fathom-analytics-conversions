@@ -1,5 +1,4 @@
 <?php
-
 /**
  * The fluentform-specific functionality of the plugin.
  *
@@ -9,6 +8,8 @@
  * @package    Fathom_Analytics_Conversions
  * @subpackage Fathom_Analytics_Conversions/fluentform
  */
+
+// phpcs:disable WordPress.Files.FileName -- Renaming the file could break code that loads it directly.
 
 /**
  * The fluentform-specific functionality of the plugin.
@@ -54,18 +55,17 @@ class Fathom_Analytics_Conversions_Fluent_Form {
 		$this->version     = $version;
 
 		// Add form attribute.
-		add_filter( 'fluent_form_html_attributes', [ $this, 'fac_fluent_form_html_attributes', ], 10, 2 );
+		add_filter( 'fluent_form_html_attributes', array( $this, 'fac_fluent_form_html_attributes' ), 10, 2 );
 
 		// Add js to track the form submission.
-		//add_action( 'wp_enqueue_scripts', [ $this, 'enqueue_scripts' ] );
-		add_action( 'wp_footer', [ $this, 'enqueue_scripts' ] );
-
+		add_action( 'wp_footer', array( $this, 'enqueue_scripts' ) );
 	}
 
 	/**
 	 * Add custom form attribute - form title.
 	 *
-	 * @param array $atts Array of attributes.
+	 * @param array  $atts Array of attributes.
+	 * @param object $form The form.
 	 *
 	 * @since    1.2
 	 */
@@ -85,21 +85,30 @@ class Fathom_Analytics_Conversions_Fluent_Form {
 			if ( ! fac_fathom_is_excluded_from_tracking() ) { // Track visits by administrators!
 
 				$js = 'jQuery(document).on("fluentform_submission_success", function (e, form) {
+    // Fluent Forms also fires a native event with the same name, without this argument.
+    if( ! form || ! form.config ) {
+        return;
+    }
     const this_form = form.form,
         form_id = form.config.id,
         form_id_selector = form.config.form_id_selector;
-    var f = document.getElementById(form_id_selector),
-        form_name = f.dataset.form_name;
-    fathom.trackEvent(form_name + " ["+form_id+"]");
+    var f = document.getElementById(form_id_selector);
+    if( ! f ) {
+        return;
+    }
+    var form_name = f.dataset.form_name;
+    window.fathom?.trackEvent?.(form_name + " ["+form_id+"]");
 });';
 
-				wp_print_inline_script_tag( $js, [
-					'id'                      => 'fac-fluent-form',
-					'data-cfasync'            => 'false',
-					'data-pagespeed-no-defer' => true,
-				] );
+				wp_print_inline_script_tag(
+					$js,
+					array(
+						'id'                      => 'fac-fluent-form',
+						'data-cfasync'            => 'false',
+						'data-pagespeed-no-defer' => true,
+					)
+				);
 			}
 		}
 	}
-
 }

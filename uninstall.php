@@ -16,7 +16,7 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 	exit;
 }
 
-$fac_options = get_option( 'fac4wp-options', [] );
+$fac_options = get_option( 'fac4wp-options', array() );
 
 // Only delete data if the user explicitly opted in.
 if ( empty( $fac_options['fac_delete_data_on_uninstall'] ) ) {

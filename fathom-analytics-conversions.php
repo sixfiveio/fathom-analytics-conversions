@@ -1,5 +1,4 @@
 <?php
-
 /**
  * The plugin bootstrap file
  *
@@ -16,7 +15,7 @@
  * Plugin Name:       Fathom Analytics Conversions
  * Plugin URI:        https://www.fathomconversions.com
  * Description:       Easily add event conversions in WordPress plugins to Fathom Analytics
- * Version:           1.2
+ * Version:           1.2.1
  * Author:            SixFive Pty Ltd
  * Author URI:        https://www.sixfive.io
  * License:           GPL-2.0+
@@ -35,7 +34,7 @@ if ( ! defined( 'WPINC' ) ) {
  * Start at version 1.0.0 and use SemVer - https://semver.org
  * Rename this for your plugin and update it as you release new versions.
  */
-define( 'FATHOM_ANALYTICS_CONVERSIONS_VERSION', '1.2' );
+define( 'FATHOM_ANALYTICS_CONVERSIONS_VERSION', '1.2.1' );
 define( 'FAC4WP_PATH', plugin_dir_path( __FILE__ ) );
 
 global $fac4wp_plugin_url, $fac4wp_plugin_basename;
@@ -60,9 +59,8 @@ function appsero_init_tracker_fathom_analytics_conversions() {
 
 	$client = new Appsero\Client( 'df35d7c2-8939-4676-ba5d-395f499225c4', 'Fathom Analytics Conversions', __FILE__ );
 
-	// Active insights
+	// Active insights.
 	$client->insights()->init();
-
 }
 
 appsero_init_tracker_fathom_analytics_conversions();
@@ -107,7 +105,6 @@ function run_fathom_analytics_conversions() {
 
 	$plugin = new Fathom_Analytics_Conversions();
 	$plugin->run();
-
 }
 
 run_fathom_analytics_conversions();

@@ -1,5 +1,4 @@
 <?php
-
 /**
  * The ninja-forms-specific functionality of the plugin.
  *
@@ -54,9 +53,7 @@ class Fathom_Analytics_Conversions_Ninja_Forms {
 		$this->version     = $version;
 
 		// Add js to track the form submission.
-		//add_action( 'wp_enqueue_scripts', [ $this, 'enqueue_scripts' ] );
-		add_action( 'wp_footer', [ $this, 'enqueue_scripts' ] );
-
+		add_action( 'wp_footer', array( $this, 'enqueue_scripts' ) );
 	}
 
 	/**
@@ -74,18 +71,20 @@ class Fathom_Analytics_Conversions_Ninja_Forms {
         if (response.response && response.response.data && response.response.data.settings && response.response.data.settings.title) {
 	        let form_id = response.id,
 	            form_title = response.response.data.settings.title;
-            fathom.trackEvent(form_title+" ["+form_id+"]");
+            window.fathom?.trackEvent?.(form_title+" ["+form_id+"]");
         }
     });
 });';
 
-				wp_print_inline_script_tag( $js, [
-					'id'                      => 'fac-ninja-forms',
-					'data-cfasync'            => 'false',
-					'data-pagespeed-no-defer' => true,
-				] );
+				wp_print_inline_script_tag(
+					$js,
+					array(
+						'id'                      => 'fac-ninja-forms',
+						'data-cfasync'            => 'false',
+						'data-pagespeed-no-defer' => true,
+					)
+				);
 			}
 		}
 	}
-
 }

@@ -3,8 +3,8 @@ Contributors: dloxton, khanhvo
 Donate link: https://www.fathomconversions.com
 Tags: analytics, events, conversions, fathom
 Requires at least: 5.9
-Tested up to: 7.0
-Stable tag: 1.2
+Tested up to: 7.2
+Stable tag: 1.2.1
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -257,6 +257,12 @@ These functions are available for checking the plugin state:
 * `FAC_Options::get( $key )` — Retrieve a specific plugin option value.
 
 == Changelog ==
+
+= 1.2.1 =
+* Fixed Fluent Forms not redirecting after submission when the Fathom script is blocked. FIXES:https://wordpress.org/support/topic/fluent-forms-form-doesnt-submit-when-fathom-is-blocked/
+* Fixed JS errors in all integrations when the Fathom script is blocked or not loaded.
+* Fixed JS error on submission with Fluent Forms 7.
+* Compatibility: Tested with WordPress 7.2.
 
 = 1.2 =
 * Security: Fixed unauthenticated settings overwrite and multiple XSS vulnerabilities.
