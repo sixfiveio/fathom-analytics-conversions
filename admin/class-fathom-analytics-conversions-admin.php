@@ -372,6 +372,15 @@ class Fathom_Analytics_Conversions_Admin {
 				'phase'           => FAC4WP_PHASE_STABLE,
 				'plugin_to_check' => 'woocommerce/woocommerce.php',
 			),
+			FAC4WP_OPTION_INTEGRATE_EDD          => array(
+				'label'           => __( 'Easy Digital Downloads', 'fathom-analytics-conversions' ),
+				'description'     => __( 'Check this to add a conversion from a successful order. NOTE: Fires once per order, on the confirmation or receipt page after checkout. Requires EDD 3.0 or later.', 'fathom-analytics-conversions' ),
+				'phase'           => FAC4WP_PHASE_STABLE,
+				'plugin_to_check' => array(
+					'easy-digital-downloads/easy-digital-downloads.php',
+					'easy-digital-downloads-pro/easy-digital-downloads.php',
+				),
+			),
 
 			'integrate-wp-login'         => array(
 				'label'       => __( 'Login', 'fathom-analytics-conversions' ),

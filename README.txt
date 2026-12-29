@@ -4,7 +4,7 @@ Donate link: https://www.fathomconversions.com
 Tags: analytics, events, conversions, fathom
 Requires at least: 5.9
 Tested up to: 7.2
-Stable tag: 1.2.1
+Stable tag: 1.3
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -67,6 +67,7 @@ And a supported WordPress plugin listed below installed and active.
 *   [Ninja Forms](https://wordpress.org/plugins/ninja-forms/) & [Ninja Forms Pro](https://ninjaforms.com/)
 *   [Fluent Forms](https://wordpress.org/plugins/fluentform/) & [Fluent Forms Pro](https://fluentforms.com/)
 *   [WooCommmerce](https://woocommerce.com/)
+*   [Easy Digital Downloads](https://easydigitaldownloads.com/) 3.0 or later
 
 == Installation ==
 
@@ -191,6 +192,7 @@ Both methods automatically check that Fathom Analytics is active and respect exc
 You can customize event names for built-in integrations using these filters:
 
 * `fac_woocommerce_order_title` — Customize the WooCommerce order event name. Default: "WooCommerce Order".
+* `fac_edd_order_title` — Customize the Easy Digital Downloads order event name. Default: "EDD Order".
 * `fac_login_event_title` — Customize the login event name. Default: "WP Login".
 * `fac_registration_event_title` — Customize the registration event name. Default: "WP Registration".
 * `fac_lost_password_event_title` — Customize the lost password event name. Default: "WP Lost Password".
@@ -257,6 +259,10 @@ These functions are available for checking the plugin state:
 * `FAC_Options::get( $key )` — Retrieve a specific plugin option value.
 
 == Changelog ==
+
+= 1.3 =
+* Feature: Easy Digital Downloads support, adding order total to the event. Requires EDD 3.0 or later.
+* Compatibility: Replaced a deprecated Fluent Forms hook. Form names in events now need Fluent Forms 4.3.22 or later.
 
 = 1.2.1 =
 * Fixed Fluent Forms not redirecting after submission when the Fathom script is blocked. FIXES:https://wordpress.org/support/topic/fluent-forms-form-doesnt-submit-when-fathom-is-blocked/
